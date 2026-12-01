@@ -4,7 +4,8 @@ import Showcase from '@/components/Showcase';
 import Intro from '@/components/Intro';
 import SetupNotice from '@/components/SetupNotice';
 
-export const dynamic = 'force-dynamic';
+// Built once and served from Vercel's cache; rebuilt only after an admin saves (or once a day), so visitors cost no function run.
+export const revalidate = 86400;
 
 export default async function Home() {
   let projects = [], problem = null;

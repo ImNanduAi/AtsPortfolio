@@ -77,15 +77,15 @@ export default function AdminClient({ projects }) {
   const say = (text, err = false) => setMsg({ text, err });
   const set = (k) => (e) => setF((c) => ({ ...c, [k]: e.target.value }));
   const projSort = useSortable(projects.map((p) => p.id), async (ids) => {
-    try { await api('/api/projects/order', 'POST', { ids }); say('Order saved. Visitors see this order.'); router.refresh(); }
+    try { await api('/api/projects/order', 'POST', { ids }); say('Order saved. Visitors see this order.'); }
     catch (er) { say(er.message, true); router.refresh(); }
   });
   const photoSort = useSortable(current ? current.images.map((m) => m.id) : [], async (ids) => {
-    try { await api(`/api/projects/${current.id}`, 'POST', { ids }); say('Photo order saved. The first photo is the cover.'); router.refresh(); }
+    try { await api(`/api/projects/${current.id}`, 'POST', { ids }); say('Photo order saved. The first photo is the cover.'); }
     catch (er) { say(er.message, true); router.refresh(); }
   });
   const videoSort = useSortable(current ? current.videos.map((m) => m.id) : [], async (ids) => {
-    try { await api(`/api/projects/${current.id}`, 'POST', { ids }); say('Video order saved.'); router.refresh(); }
+    try { await api(`/api/projects/${current.id}`, 'POST', { ids }); say('Video order saved.'); }
     catch (er) { say(er.message, true); router.refresh(); }
   });
   const newPdf = files.find((x) => x.kind === 'pdf');

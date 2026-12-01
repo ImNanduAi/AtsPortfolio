@@ -242,7 +242,7 @@ export default function ProjectView({ project: p, company, origin, closing, onRe
               return (
                 <div className="vcell" key={v.id} style={{ '--i': i }}>
                   {v.kind === 'file' ? (
-                    <video controls preload="metadata" src={big(v.file)} />
+                    <video controls preload="none" src={big(v.file)} />
                   ) : e ? (
                     <iframe className="embed" src={e} title="Project video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
                   ) : (
